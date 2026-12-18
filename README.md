@@ -2,7 +2,7 @@
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Core/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Core/actions/workflows/main.yml)
 ![NuGet](https://img.shields.io/badge/nuget-1.0.1-blue)
-![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)
 
 StangaNetLib.Core is a lightweight foundation for Clean Architecture and Domain-Driven Design (DDD) in .NET. It provides essential primitives for robust, testable domain models: `Result<T>`, entities, aggregate roots, specifications, guards, and more.
 
@@ -11,7 +11,7 @@ StangaNetLib.Core is a lightweight foundation for Clean Architecture and Domain-
 - **Domain-Centric**: Aggregate roots, domain events, and the Specification pattern.
 - **Minimal dependencies**: Only `Microsoft.Extensions.Options` (for `SettingsValidatorBase`); everything else is BCL.
 - **Architectural Integrity**: Result pattern, guard clauses, and Unit of Work / repository ports.
-- **Modern Standards**: .NET 8.0, 9.0, and 10.0, nullable reference types, documented public API.
+- **Modern Standards**: .NET 10.0 and 11.0, nullable reference types, documented public API.
 
 ## Installation
 
@@ -30,6 +30,15 @@ The package is hosted on **GitHub Packages**.
 <!-- .csproj -->
 <PackageReference Include="StangaNetLib.Core" Version="1.0.0" />
 ```
+
+## Supported frameworks
+
+| Package version | Target frameworks | Status |
+|---|---|---|
+| 2.x | `net10.0`, `net11.0` | Active |
+| 1.x (last: 1.0.1) | `net8.0`, `net9.0`, `net10.0` | Deprecated — no further updates, including security fixes |
+
+.NET 8 and .NET 9 reached end of support on November 10, 2026. Projects that still target them can keep using `StangaNetLib.Core` 1.0.1; every new release targets .NET 10 and .NET 11 only.
 
 See [CHANGELOG.md](./CHANGELOG.md) for release history.
 

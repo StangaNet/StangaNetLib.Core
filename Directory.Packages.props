@@ -3,8 +3,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Runtime dependencies — align with lowest TFM (net8) for multi-targeting (net8/net9/net10) -->
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="8.0.2" />
+    <!-- Runtime dependencies — Microsoft.Extensions.* on the lowest TFM line (net10) for multi-targeting (net10/net11) -->
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <!-- Test infrastructure -->
