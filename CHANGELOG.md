@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [2.1.0] - 2026-12-22
+
+### Added
+- `ErrorDetails.WithDetails` / `TryGetDetails`: structured, JSON-serializable details bound to an `Error` instance, rendered as `details` by HTTP integrations such as StangaNetLib.AspNetCore.
+
 ## [2.0.0] - 2026-12-18
 
 ### Removed
@@ -34,7 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dual targeting `net8.0` / `net9.0`, XML docs, symbols (`snupkg`), package icon, and MSBuild consumer metadata stamp.
 - CI via shared StangaNet reusable workflow (push / PR / manual; publish outside PRs).
 
-[Unreleased]: https://github.com/StangaNet/StangaNetLib.Core/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/StangaNet/StangaNetLib.Core/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/StangaNet/StangaNetLib.Core/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/StangaNet/StangaNetLib.Core/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/StangaNet/StangaNetLib.Core/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/StangaNet/StangaNetLib.Core/releases/tag/v1.0.0

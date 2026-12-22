@@ -1,7 +1,7 @@
 # StangaNetLib.Core
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Core/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Core/actions/workflows/main.yml)
-![NuGet](https://img.shields.io/badge/nuget-2.0.0-blue)
+![NuGet](https://img.shields.io/badge/nuget-2.1.0-blue)
 ![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)
 
 StangaNetLib.Core is a lightweight foundation for Clean Architecture and Domain-Driven Design (DDD) in .NET. It provides essential primitives for robust, testable domain models: `Result<T>`, entities, aggregate roots, specifications, guards, and more.
@@ -28,7 +28,7 @@ The package is hosted on **GitHub Packages**.
 
 ```xml
 <!-- .csproj -->
-<PackageReference Include="StangaNetLib.Core" Version="2.0.0" />
+<PackageReference Include="StangaNetLib.Core" Version="2.1.0" />
 ```
 
 ## Supported frameworks
