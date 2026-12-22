@@ -56,7 +56,7 @@ The 2.x line is an experimental environment: Semantic Versioning is respected, b
 
 | Namespace | Core Components | Purpose |
 | :--- | :--- | :--- |
-| `StangaNetLib.Core.Common` | `Entity<TId>`, `AggregateRoot<TId>`, `Result<T>`, `Error`, `IUnitOfWork` | DDD primitives and functional outcome patterns. |
+| `StangaNetLib.Core.Common` | `Entity<TId>`, `AggregateRoot<TId>`, `Result<T>`, `Error`, `ErrorDetails`, `IUnitOfWork` | DDD primitives and functional outcome patterns. |
 | `StangaNetLib.Core.Events` | `DomainEvent`, `IDomainEventDispatcher`, `IDomainEventHandler<T>` | Domain event lifecycle and dispatch ports. |
 | `StangaNetLib.Core.Specifications` | `ISpecification<T>`, `BaseSpecification<T>` | Encapsulated query logic and domain specifications. |
 | `StangaNetLib.Core.Repositories` | `IRepository<T, TId>` | Persistence ports for aggregates/entities. |
@@ -66,6 +66,17 @@ The 2.x line is an experimental environment: Semantic Versioning is respected, b
 | `StangaNetLib.Core.Validators` | `ValidationResult`, `SettingsValidatorBase<TOptions>` | Domain validation and options validation base. |
 | `StangaNetLib.Core.Exceptions` | `DomainException` | Base exceptions for domain-specific errors. |
 | `StangaNetLib.Core.Auditing` | `IAuditService`, `AuditEntry` | Audit logging ports and entry model. |
+
+### Error details
+
+`ErrorDetails.WithDetails` attaches JSON-serializable details to an `Error` instance, so domain and application code can report the limit a rule broke without referencing ASP.NET Core. HTTP integrations such as [`StangaNetLib.AspNetCore`](https://github.com/StangaNet/StangaNetLib.AspNetCore) render them as `details`.
+
+```csharp
+return Result.Failure(Error.Validation("File", "The file is too large.")
+    .WithDetails(new Dictionary<string, object?> { ["maxSizeBytes"] = maxBytes }));
+```
+
+Details are bound to the instance (reference identity): an equal `Error` built elsewhere, or a `with` copy, has none. Never put secrets or third-party personal data in them.
 
 ---
 
